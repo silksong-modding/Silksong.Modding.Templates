@@ -60,8 +60,8 @@ output from `'false'` to `'true'` (make sure to configure Thunderstore and NuGet
 
 Publishing to Thunderstore and NuGet requires you to create API keys for those destinations. Without setting these API keys,
 publishing to those destinations is skipped (ie, the workflow will not fail). API keys are secret, and should be 
-treated similarly to a password. You can follow [GitHub's documentation] for how to add a secret to a repository. Steps for
-configuring the necessary API keys can be found in the next sections.
+treated similarly to a password. You can follow [GitHub's documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) 
+for how to add a secret to a repository. Steps for configuring the necessary API keys can be found in the next sections.
 
 ### Publishing to GitHub Releases
 
