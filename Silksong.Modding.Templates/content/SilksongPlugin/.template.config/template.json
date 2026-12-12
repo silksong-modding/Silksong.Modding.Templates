@@ -71,6 +71,10 @@
           "description": "Automatically target the latest version of the game."
         },
         {
+          "choice": "1.1.33339",
+          "description": "Sea of Sorrow release patch. Released Dec 11 2026."
+        },
+        {
           "choice": "1.0.30000",
           "description": "Undocumented patch. Released Mar 25 2026."
         },
@@ -135,13 +139,13 @@
         "dataType": "string",
         "cases": [
           {
-            "condition": "game-version == 'latest'",
+            "condition": "game-version <= '1.0.30000'",
             "value": "6000.0.50"
           },
           {
-            // default case. We'll worry about newer unity versions as they happen
+            // default case (sea of sorrow and newer + 'latest')
             "condition": "",
-            "value": "6000.0.50"
+            "value": "6000.0.61"
           }
         ]
       }

@@ -35,7 +35,7 @@
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.28.0" PrivateAssets="all" />
     <PackageReference
       Include="UnityEngine.Modules"
-      Version="6000.0.50"
+      Version="6000.0.61"
       IncludeAssets="compile"
     />
     <PackageReference
