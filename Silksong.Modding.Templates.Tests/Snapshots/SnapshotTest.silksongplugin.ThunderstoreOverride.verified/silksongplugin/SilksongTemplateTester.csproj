@@ -46,7 +46,7 @@
     <None Include="thunderstore/icon.png" Pack="True" PackagePath="icon.png" />
   </ItemGroup>
 
-  <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
+  <Target Name="PackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>
       <Binaries Include="$(TargetPath)" LocalDir="/" PackDir="/" />
       <Binaries Include="$(TargetDir)/$(TargetName).pdb" LocalDir="/" PackDir="/" />
@@ -54,13 +54,6 @@
     <PropertyGroup>
       <ThunderstoreDir>$(ProjectDir)/thunderstore</ThunderstoreDir>
     </PropertyGroup>
-
-    <!-- Local install -->
-    <Copy
-      SourceFiles="@(Binaries)"
-      DestinationFolder="$(SilksongPluginsFolder)/my_username-$(AssemblyTitle)/%(Binaries.LocalDir)"
-      Condition="'$(SilksongPluginsFolder)' != '' And Exists('$(SilksongPluginsFolder)')"
-    />
 
     <!-- Thunderstore packaging -->
     <RemoveDir Directories="$(ThunderstoreDir)/temp;$(ThunderstoreDir)/dist" />
@@ -77,6 +70,30 @@
       Command="dotnet tcli build --config-path &quot;$(ThunderstoreDir)/thunderstore.toml&quot; --package-name &quot;$(AssemblyTitle)&quot; --package-version $(ThunderstorePkgVersion)"
       StandardOutputImportance="High"
       StandardErrorImportance="High"
+    />
+  </Target>
+
+  <ItemGroup>
+    <!-- Add the main SilksongPluginsFolder as a copy target, if present -->
+    <AdditionalPluginFolderPath
+      Include="$(SilksongPluginsFolder)"
+      Condition="'$(SilksongPluginsFolder)' != '' And Exists('$(SilksongPluginsFolder)')"
+    />
+  </ItemGroup>
+
+  <Target
+    Name="CopyMod"
+    AfterTargets="PostBuildEvent"
+    Outputs="%(AdditionalPluginFolderPath.Identity)"
+  >
+    <PropertyGroup>
+      <Destination>%(AdditionalPluginFolderPath.Identity)</Destination>
+    </PropertyGroup>
+    <Message Importance="high" Text="Copying plugin files to $(Destination)" />
+    <Copy
+      SourceFiles="@(Binaries)"
+      DestinationFolder="$(Destination)/my_username-$(AssemblyTitle)/%(Binaries.LocalDir)"
+      Condition="'$(Destination)' != '' And Exists('$(Destination)')"
     />
   </Target>
 </Project>

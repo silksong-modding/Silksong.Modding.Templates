@@ -4,4 +4,8 @@
     <!-- If you use a mod manager rather than manually installing BepInEx, this should be a profile directory for that mod manager. -->
     <SilksongPluginsFolder>$(SilksongFolder)/BepInEx/plugins</SilksongPluginsFolder>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- You can specify extra installations to copy to like so: -->
+    <!-- <AdditionalPluginFolderPath Include="/path/to/BepInEx/plugins/" /> -->
+  </ItemGroup>
 </Project>
