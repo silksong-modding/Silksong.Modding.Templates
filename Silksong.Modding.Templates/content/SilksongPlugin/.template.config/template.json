@@ -71,6 +71,14 @@
           "description": "Automatically target the latest version of the game."
         },
         {
+          "choice": "1.1.33502",
+          "description": "Sea of Sorrow bugfix patch 2. Released Dec 23 2026."
+        },
+        {
+          "choice": "1.1.33404",
+          "description": "Sea of Sorrow bugfix patch 1. Released Dec 14 2026."
+        },
+        {
           "choice": "1.1.33339",
           "description": "Sea of Sorrow release patch. Released Dec 11 2026."
         },
